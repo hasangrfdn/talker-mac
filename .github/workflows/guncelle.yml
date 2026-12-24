@@ -1,0 +1,21 @@
+# Resmî sürümde yeni Mac paketi çıkınca buraya da koyar. Hata verirse GitHub depo sahibine e-posta atar.
+name: Yeni sürümü al
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: yeni-surum
+jobs:
+  al:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash guncelle.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          KAYNAK: Midnightwolf34/talker-releases
