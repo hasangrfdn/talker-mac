@@ -13,7 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Yalnız betik iner: sayfanın görselleri 30 MB'ı aşıyor, bu işe gerekmiyor
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: /guncelle.sh
+          sparse-checkout-cone-mode: false
       - run: bash guncelle.sh
         env:
           GH_TOKEN: ${{ github.token }}
